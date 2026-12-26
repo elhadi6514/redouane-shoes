@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Redouane Shoes</title>
+  <meta name="description" content="SHOES FOR ALL · MEN · WOMEN · KIDS" />
+
+  <link rel="icon" type="image/png" href="assets/favicon.png" />
+  <link rel="apple-touch-icon" href="assets/favicon.png" />
+  <meta name="theme-color" content="#111111" />
+
+  <style>
+    :root {
+      --black: #111111;
+      --gold: #B9954B;
+      --gold-light: #DFBE72;
+      --gold-line: rgba(185, 149, 75, 0.65);
+      --white: #FFFFFF;
+      --glass: rgba(17, 17, 17, 0.44);
+      --glass-hover: rgba(17, 17, 17, 0.66);
+      --slide-ms: 4000ms;
+      --fade-ms: 1100ms;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      min-height: 100%;
+      overflow-x: hidden;
+      background: var(--black);
+      color: var(--white);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans Arabic", sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Fullscreen Enhanced Naama Slideshow */
+    .bg-stage {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      background: #111111;
+    }
+
+    .bg-slide {
+      position: absolute;
+      inset: -6%;
+      width: 112%;
+      height: 112%;
+      object-fit: cover;
+      opacity: 0;
+      transform: scale(1) translate3d(0, 0, 0);
+      transition: opacity var(--fade-ms) ease-in-out;
+      will-change: transform, opacity;
+    }
+
+    .bg-slide.is-active {
+      opacity: 1;
+      animation: kenBurns var(--slide-ms) ease-in-out forwards;
+    }
+
+    @keyframes kenBurns {
+      0%   { transform: scale(1) translate3d(0, 0, 0); }
+      100% { transform: scale(1.08) translate3d(-1.4%, -1%, 0); }
+    }
+
+    .bg-scrim {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 50% 24%, rgba(17, 17, 17, 0.22) 0%, rgba(17, 17, 17, 0.66) 100%),
+        linear-gradient(180deg, rgba(17, 17, 17, 0.42) 0%, rgba(17, 17, 17, 0.66) 100%);
+    }
+
+    .wrap {
+      position: relative;
+      z-index: 2;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 32px;
+      padding: 36px 18px;
+    }
+
+    /* Repaired Golden RS Logo + White Brand Name */
+    .brand-header {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 12px;
+    }
+
+    .logo-mark {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      filter: drop-shadow(0 12px 28px rgba(0, 0, 0, 0.72));
+    }
+
+    .logo-mark img {
+      width: 158px;
+      max-width: 50vw;
+      height: auto;
+      display: block;
+      user-select: none;
+    }
+
+    .brand-name {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.95rem;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      color: var(--white);
+      direction: ltr;
+      unicode-bidi: isolate;
+      text-shadow: 0 4px 18px rgba(0, 0, 0, 0.72);
+    }
+
+    /* Liquid Glass Buttons */
+    .buttons {
+      width: 100%;
+      max-width: 390px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .glass-btn {
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      width: 100%;
+      min-height: 64px;
+      padding: 16px 22px;
+      border-radius: 22px;
+      text-decoration: none;
+      color: var(--white);
+      font-size: 1.08rem;
+      font-weight: 700;
+      background: var(--glass);
+      -webkit-backdrop-filter: blur(22px) saturate(175%);
+      backdrop-filter: blur(22px) saturate(175%);
+      border: 1px solid var(--gold-line);
+      box-shadow:
+        0 14px 34px rgba(0, 0, 0, 0.42),
+        inset 0 1px 0 rgba(255, 255, 255, 0.25);
+      transition: transform 0.16s ease, background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .glass-btn::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(
+        125deg,
+        rgba(255, 255, 255, 0.2) 0%,
+        rgba(185, 149, 75, 0.16) 45%,
+        transparent 75%
+      );
+    }
+
+    .glass-btn:hover {
+      background: var(--glass-hover);
+      border-color: var(--gold-light);
+      transform: translateY(-2px);
+    }
+
+    .glass-btn:active {
+      transform: scale(0.97);
+    }
+
+    .glass-btn svg {
+      position: relative;
+      z-index: 1;
+      width: 24px;
+      height: 24px;
+      flex-shrink: 0;
+      color: var(--gold-light);
+    }
+
+    .glass-btn span {
+      position: relative;
+      z-index: 1;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .bg-slide {
+        transition: none;
+        animation: none !important;
+      }
+      .bg-slide.is-active {
+        opacity: 1;
+        transform: none;
+      }
+    }
+
+    @supports not ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+      .glass-btn {
+        background: rgba(17, 17, 17, 0.9);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-stage" id="bg-stage" aria-hidden="true">
+    <img src="assets/naama-1.webp" alt="" class="bg-slide is-active" decoding="async" />
+    <img src="assets/naama-2.webp" alt="" class="bg-slide" decoding="async" />
+    <img src="assets/naama-3.webp" alt="" class="bg-slide" decoding="async" />
+    <img src="assets/naama-4.webp" alt="" class="bg-slide" decoding="async" />
+  </div>
+  <div class="bg-scrim" aria-hidden="true"></div>
+
+  <main class="wrap">
+    <header class="brand-header">
+      <div class="logo-mark">
+        <img src="assets/logo.png" alt="RS" width="158" height="176" />
+      </div>
+      <h1 class="brand-name">Redouane Shoes</h1>
+    </header>
+
+    <nav class="buttons" aria-label="روابط التواصل">
+      <a class="glass-btn" href="tel:0770816506">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+        </svg>
+        <span>اتصل بالمحل</span>
+      </a>
+
+      <a class="glass-btn" href="https://www.facebook.com/share/1ZwrsUDCA9/" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+        </svg>
+        <span>صفحتنا على Facebook</span>
+      </a>
+
+      <a class="glass-btn" href="https://maps.app.goo.gl/3FDSxDdNH8Ux7phF8?g_st=aw" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+          <circle cx="12" cy="10" r="3"/>
+        </svg>
+        <span>موقع المحل</span>
+      </a>
+    </nav>
+  </main>
+
+  <script>
+    (function () {
+      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const slides = Array.from(document.querySelectorAll('#bg-stage .bg-slide'));
+      if (slides.length <= 1) return;
+      let idx = 0;
+      setInterval(() => {
+        const prev = idx;
+        idx = (idx + 1) % slides.length;
+        const next = slides[idx];
+        next.classList.remove('is-active');
+        void next.offsetWidth;
+        next.classList.add('is-active');
+        slides[prev].classList.remove('is-active');
+      }, 4000);
+    })();
+  </script>
+</body>
+</html>
